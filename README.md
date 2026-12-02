@@ -1,5 +1,9 @@
 # SfChart: FastLineBitmapSeries x-axis stops growing after Suspend/ResumeSeriesNotification
 
+> **Status: fixed in Syncfusion.SfChart.WPF 35.2.15.** With 35.2.15 the `FastLineBitmapSeries` x-axis follows the
+> data like the `FastLineSeries` one (after ~10 s both show `0 .. 53`); with 35.1.46 it still stays at `0 .. 1`. The
+> sample intentionally keeps referencing 35.1.46 so that the issue can still be reproduced.
+
 When points are added to a `FastLineBitmapSeries` between `SfChart.SuspendSeriesNotification()` and
 `SfChart.ResumeSeriesNotification()`, the x-axis keeps the range of the first update and no longer follows the data.
 The same code with a `FastLineSeries` works.
